@@ -9,50 +9,51 @@ using namespace std;
 ifstream fin("limbaj.in");
 
 unordered_map<int, unordered_map<char, vector<int>>> MatriceAdiacenta;
-/*
-int main()
-{
-    MatriceAdiacenta[1]['a'].push_back(1);
 
-    cout << MatriceAdiacenta[1]['a'].size;
+int sfin[100] = {}, sinitala;
+char *p;
+bool ok = false;
+
+bool parcurgereAutomat(char cuv[], int stare)
+{
+    if(cuv[0]=='\0')
+    {
+        if(sfin[stare] == 1)
+        {
+            return 1;
+        }
+        return 0;
+    }
+    for (int stareViitoare : MatriceAdiacenta[stare][cuv[0]])
+    {
+        cout << stare << " " << cuv[0] << " " << stareViitoare << "\n";
+        if(parcurgereAutomat(cuv+1, stareViitoare))
+            return 1;
+    }
     return 0;
 }
-*/
 
-/*int MatriceAdiacenta[100][100] = {};
-
-int getNumberLimbj(char c, char lim[], int lenlim)
-{
-    for(int i = 0; i < lenlim; i++)
-    {
-        if(c == lim[i])
-        {
-            return i;
-        }
-    }
-    return -1;
-}
 int main() 
 {
     char saux[100], limbaj[100];
     int nrStari = 0, cnt = 0, n, lenlim;
-    int sfin[100], sinitala;
     //Starile
     fin.getline(saux, 100);    
-    char *p = strtok(saux, " ");
+    p = strtok(saux, " ");
     while (p != NULL) {
         nrStari++;
         p = strtok(NULL, " ");
     }
     cout << nrStari << endl;
     fin.getline(saux, 100);
-    sinitala = (int)saux[0];
+    sinitala = atoi(saux);
     //Starile Finale
     fin.getline(saux, 100);
     p = strtok(saux, " ");
     while (p != NULL) 
     {
-        sfin[cnt++] = atoi(p);
+        cnt++;
+        sfin[atoi(p)]++;
         p = strtok(NULL, " ");
     }
     cout << sfin[0] << sfin[1];
@@ -76,21 +77,26 @@ int main()
         fin >> star1;
         fin >> cuv;
         fin >> star2;
-        MatriceAdiacenta[star1][getNumberLimbj(cuv, limbaj, lenlim)] = star2;
+        MatriceAdiacenta[star1][cuv].push_back(star2);
     }
     cout << endl;
     for(int i = 1; i <= nrStari; i++)
     {
-        cout << i << " ";
+        cout << i << "\n";
         for(int j = 0; j < lenlim; j++)
         {
-            cout << MatriceAdiacenta[i][j] << " ";
+            cout << limbaj[j] << ": ";
+            for ( int stare : MatriceAdiacenta[i][limbaj[j]])
+            {
+                cout << stare << " ";
+            }
         }
         cout << endl;
     }
-    cout << endl << MatriceAdiacenta[1][0] << " " << MatriceAdiacenta[1][1] << endl;
-    cout << getNumberLimbj('b', limbaj, lenlim);
+    char input[100];
+    fin.ignore();
+    fin.getline(input, 100);
+    cout << parcurgereAutomat(input, sinitala);
     fin.close();
     return 0;
 }
-*/
